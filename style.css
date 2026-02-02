@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: linear-gradient(rgb(83, 195, 232), rgb(0, 157, 255), rgb(42, 56, 112));
+}
+/* Toggle Button */
+#darkToggle{
+  display:none;
+}
+
+.toggle{
+  position:fixed;
+  top:20px;
+  right:20px;
+  font-size:22px;
+  cursor:pointer;
+  background:white;
+  padding:8px 12px;
+  border-radius:50%;
+}
+
+/* Dark Mode */
+#darkToggle:checked ~ .cover{
+  background:#020617;
+}
+
+#darkToggle:checked ~ .cover .calendar{
+  background:#020617;
+  color:white;
+}
+
+#darkToggle:checked ~ .cover .days div{
+  color:white;
+}
+
+#darkToggle:checked ~ .cover .fade{
+  color:#64748b;
+}
+
+#darkToggle:checked ~ .toggle{
+  background:#020617;
+  color:white;
+}
+
+/* Main Cover */
+.cover {
+  width: 900px;
+  height: 450px;
+  background-image: linear-gradient(to top, #1c7878b4 0%, #5b526660 100%);
+  border-radius: 20px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Left */
+.left {
+  width: 50%;
+  padding: 60px;
+  color: white;
+  position: relative;
+}
+
+.left h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  color: #e1e0eb;
+}
+.cursor {
+  font-size: 40px;
+  position: absolute;
+  top: 240px;
+  left: 70px;
+  transform: rotate(-20deg);
+}
+.cursor:hover {
+  transform: rotate(-40deg);
+  transition: 2s;
+}
+/* Right */
+.right {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Calendar Card */
+.calendar {
+  width: 320px;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  transform: rotate(-4deg);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+.cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.cal-header span {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.cal-header h3 {
+  font-size: 18px;
+}
+
+/* Week */
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: #96cff3;
+  margin-bottom: 10px;
+}
+
+/* Days */
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.days div {
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Normal Day */
+.days div:hover {
+  background: #cacfe1;
+}
+
+/* Fade (prev/next month) */
+.fade {
+  color: #9ca3af;
+}
+
+/* Active Days */
+.active {
+  background: #6366f1;
+  color: white;
+  font-weight: bold;
+}
